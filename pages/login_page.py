@@ -32,3 +32,34 @@ class LoginPage:
     def is_filled(self) -> bool:
         return (self.email.input_value() == self.settings.email
                 and self.password.input_value() == self.settings.password)
+        
+    def submit_and_wait(self):
+        target = self.settings.auth_url.rstrip("/")
+        sent = []
+
+        def is_login_post(request):
+            return request.method == "POST" and request.url.split("?")[0].rstrip("/") == target
+
+        def catat(request):
+            if is_login_post(request):
+                sent.append(request)
+
+        self.page.on("request", catat)
+        try:
+            for _ in range(3):
+                if not self.is_filled():
+                    self.fill_credentials()
+                    continue
+                try:
+                    with self.page.expect_response(
+                        lambda r: is_login_post(r.request), timeout=30000
+                    ) as info:
+                        self.submit.click()
+                    return info.value
+                except PlaywrightTimeout:
+                    if sent:
+                        raise AssertionError("POST terkirim tapi tidak ada response") from None
+                    self._wait_until_ready()
+            raise AssertionError("POST login tidak pernah terkirim")
+        finally:
+            self.page.remove_listener("request", catat)
