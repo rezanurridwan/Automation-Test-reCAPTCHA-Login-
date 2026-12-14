@@ -7,7 +7,7 @@ class LoginPage:
         self.page = page
         self.settings = settings
         form = page.locator("#login")
-        self.email = page.get_by_test_id("login_email")
+        self.email = page.get_by_test_id("login-email")
         self.password = form.locator("input[type=password]")
         self.submit = form.get_by_role("button", name="Masuk")
     
