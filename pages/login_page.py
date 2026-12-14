@@ -63,3 +63,12 @@ class LoginPage:
             raise AssertionError("POST login tidak pernah terkirim")
         finally:
             self.page.remove_listener("request", catat)
+            
+    def expect_still_on_login(self):
+        expect(self.email).to_be_visible()
+        assert urlsplit(self.page.url).path == self.settings.login_path
+
+    def expect_left_login(self):
+        self.page.wait_for_url(
+            lambda url: urlsplit(url).path == self.settings.success_path, timeout=30000
+        )
