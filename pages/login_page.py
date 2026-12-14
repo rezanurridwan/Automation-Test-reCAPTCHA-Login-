@@ -22,3 +22,13 @@ class LoginPage:
             self.page.wait_for_function("() => !!window.grecaptcha", timeout=10000)
         except PlaywrightTimeout:
             pass
+    def fill_credentials(self):
+        try:
+            self.email.fill(self.settings.email)
+            self.password.fill(self.settings.password)
+        except Error:
+            raise AssertionError("Gagal mengisi form login") from None
+
+    def is_filled(self) -> bool:
+        return (self.email.input_value() == self.settings.email
+                and self.password.input_value() == self.settings.password)

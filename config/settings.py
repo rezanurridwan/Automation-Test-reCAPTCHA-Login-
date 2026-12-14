@@ -12,7 +12,6 @@ class Settings:
     auth_url: str
     login_path: str
     success_path: str
-    # repr=False: nilai rahasia tidak ikut tercetak di error/laporan
     email: str = field(repr=False)
     password: str = field(repr=False)
     bypass_id: str = field(repr=False)
