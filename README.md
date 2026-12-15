@@ -38,3 +38,26 @@ pip install -r requirements.txt
 playwright install chromium
 cp .env.example .env             # Windows: copy .env.example .env
 ```
+
+Isi `.env`:
+
+| Variabel | Isi |
+|----------|-----|
+| `BASE_URL` | URL aplikasi |
+| `AUTH_URL` | Endpoint login |
+| `LOGIN_PATH` | Path halaman login (`/`) |
+| `SUCCESS_PATH` | Path setelah login berhasil (`/notification`) |
+| `APP_EMAIL`, `APP_PASSWORD` | Akun test |
+| `RECAPTCHA_BYPASS_ID` | ID bypass dari soal |
+| `RECAPTCHA_TOKEN` | Opsional, token untuk skenario 2 (lihat bawah) |
+
+File `.env` tidak ikut di-commit.
+
+## Menjalankan
+
+```bash
+pytest                     # semua test
+pytest tests/fe            # UI saja
+pytest tests/be            # API saja
+pytest -k bypass           # skenario 3
+pytest -k recaptcha_token  # skenario 2
