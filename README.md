@@ -20,10 +20,7 @@ dan token palsu.
 config/settings.py       baca konfigurasi dari .env
 pages/login_page.py      page object form login
 utils/assertions.py      assertion status dan pesan reCAPTCHA
-utils/masking.py         masking password, token, ID bypass
-utils/report.py          pembuat laporan PDF
 tests/fe/                test lewat UI
-tests/be/                test lewat API
 conftest.py              fixture bersama
 ```
 
@@ -58,6 +55,5 @@ File `.env` tidak ikut di-commit.
 ```bash
 pytest                     # semua test
 pytest tests/fe            # UI saja
-pytest tests/be            # API saja
 pytest -k bypass           # skenario 3
 pytest -k recaptcha_token  # skenario 2
