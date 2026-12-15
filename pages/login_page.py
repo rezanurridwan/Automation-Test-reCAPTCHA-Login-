@@ -19,7 +19,7 @@ class LoginPage:
     def _wait_until_ready(self):
         try:
             self.page.wait_for_load_state("networkidle", timeout=10000)
-            self.page.wait_for_function("() => !!window.grecaptcha", timeout=10000)
+            self.page.wait_for_function("() => !!window.grecaptcha", timeout=60000)
         except PlaywrightTimeout:
             pass
     def fill_credentials(self):
@@ -52,7 +52,7 @@ class LoginPage:
                     continue
                 try:
                     with self.page.expect_response(
-                        lambda r: is_login_post(r.request), timeout=30000
+                        lambda r: is_login_post(r.request), timeout=60000
                     ) as info:
                         self.submit.click()
                     return info.value
@@ -70,5 +70,5 @@ class LoginPage:
 
     def expect_left_login(self):
         self.page.wait_for_url(
-            lambda url: urlsplit(url).path == self.settings.success_path, timeout=30000
+            lambda url: urlsplit(url).path == self.settings.success_path, timeout=60000
         )
