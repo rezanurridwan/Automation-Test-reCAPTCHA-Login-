@@ -9,3 +9,5 @@ def assert_rejected_by_recaptcha(response):
     assert any(p in message.lower() for p in PESAN_DITOLAK), (
         f"Ditolak ({status}) tapi bukan karena reCAPTCHA: {message}"
     )
+def assert_login_success(response):
+    assert 200 <= response.status < 300, f"Diharapkan 2xx, dapat {response.status}"
