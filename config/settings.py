@@ -15,7 +15,7 @@ class Settings:
     email: str = field(repr=False)
     password: str = field(repr=False)
     bypass_id: str = field(repr=False)
-
+    recaptcha: str = field(repr=False)
 
 def _wajib(nama: str) -> str:
     nilai = os.getenv(nama)
@@ -33,4 +33,5 @@ def load_settings() -> Settings:
         email=_wajib("APP_EMAIL"),
         password=_wajib("APP_PASSWORD"),
         bypass_id=_wajib("RECAPTCHA_BYPASS_ID"),
+        recaptcha=_wajib("RECAPTCHA_TOKEN")
     )
